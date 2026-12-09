@@ -579,6 +579,12 @@ A values file's `prefix` is a dotted name for its values, or `''` to put its key
 
 ### CLI options
 
+Use help to view all the command line options:
+
+```sh
+inject-markdown --help
+```
+
 <details>
 <summary><code>inject-markdown --help</code></summary>
 
