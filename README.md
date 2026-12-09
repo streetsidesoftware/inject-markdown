@@ -579,12 +579,6 @@ A values file's `prefix` is a dotted name for its values, or `''` to put its key
 
 ### CLI options
 
-Help fits the width of your terminal. To use a different width, set the `COLUMNS` environment variable:
-
-```sh
-COLUMNS=60 inject-markdown --help
-```
-
 <details>
 <summary><code>inject-markdown --help</code></summary>
 
