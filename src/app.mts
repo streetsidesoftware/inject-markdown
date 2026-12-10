@@ -119,11 +119,7 @@ export async function app(program = defaultCommand): Promise<Command> {
             'Allow local @@inject references to resolve into <dir>, outside the injection root (cwd). Repeatable.',
             (dir: string, dirs: string[] = []) => [...dirs, dir],
         )
-        .option(
-            '--value <name=val>',
-            "Set a run-wide {@ name @} placeholder value. Repeatable; the last --value, --values-file or --value-alias defining a name overrides earlier ones. A directive's own values override all of them.",
-            record('value'),
-        )
+        .option('--value <name=val>', 'Set a placeholder value. Repeatable.', record('value'))
         .option(
             '--values-file <[prefix:]path>',
             'Read placeholder values from a file. Repeatable.',
@@ -131,15 +127,15 @@ export async function app(program = defaultCommand): Promise<Command> {
         )
         .option(
             '--allow-env <name>',
-            'Allow a directive to reference the OS environment variable <name> via {@ env.name @}. Repeatable.',
+            'Allow placeholders to read the environment variable <name>. Repeatable.',
             (name: string, names: string[] = []) => [...names, name],
         )
         .option(
             '--value-alias <new=target>',
-            'Resolve the {@ new @} placeholder as if it were {@ target @}. Repeatable; ordered with --value and --values-file.',
+            'Make one placeholder name stand for another. Repeatable.',
             record('value-alias'),
         )
-        .option('--strict-vars', 'Treat an unresolved {@ name @} placeholder as a directive error.')
+        .option('--strict-vars', 'Treat an unresolved placeholder as an error.')
         .option('--no-rebase-links', 'Keep relative links in injected Markdown as written instead of rebasing them.')
         // Next major: default to false (#916).
         .addOption(
