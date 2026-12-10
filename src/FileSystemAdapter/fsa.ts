@@ -23,8 +23,15 @@ async function readFile(file: PathLike, encoding: BufferEncoding): Promise<strin
     return await fetchUrl(file);
 }
 
+/**
+ * @throws on a non-2xx response, so an error page is never returned as the file's content.
+ */
 async function fetchUrl(url: URL): Promise<string> {
-    const response = await fetch(mapUrl(url));
+    const href = mapUrl(url);
+    const response = await fetch(href);
+    if (!response.ok) {
+        throw new Error(`Failed to fetch "${href}": ${response.status} ${response.statusText}`.trimEnd());
+    }
     return await response.text();
 }
 
