@@ -35,13 +35,16 @@ describe('fsa', () => {
             status | statusText
             ${404} | ${'Not Found'}
             ${500} | ${'Internal Server Error'}
-        `('rejects a $status response', async ({ status, statusText }) => {
+            ${404} | ${''}
+        `('rejects a $status "$statusText" response', async ({ status, statusText }) => {
             const fetch = vi.fn(async () => new Response(`${status}: ${statusText}`, { status, statusText }));
             vi.stubGlobal('fetch', fetch);
             const fa = fsa.nodeFsa();
             const url = new URL('https://github.com/streetsidesoftware/inject-markdown/blob/main/missing.md');
             await expect(fa.readFile(url, 'utf8')).rejects.toThrow(
-                `Failed to fetch "https://raw.githubusercontent.com/streetsidesoftware/inject-markdown/main/missing.md": ${status} ${statusText}`,
+                new Error(
+                    `Failed to fetch "https://raw.githubusercontent.com/streetsidesoftware/inject-markdown/main/missing.md": ${status} ${statusText}`.trimEnd(),
+                ),
             );
         });
 
