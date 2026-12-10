@@ -13,7 +13,7 @@ Aim for a good design quickly, not a perfect one. If the interview drifts into d
 
 ## Design a feature
 
-1. **Set up a branch.** Propose a short kebab-case slug, such as `deny-access`, and use it unless the user objects. It names the design and the branch. Check `ls docs/designs/` for an existing design first. If the session isn't already in a worktree, use `EnterWorktree` named after the slug, so the design never sits as uncommitted changes in the user's checkout. Don't push or open a PR unless asked.
+1. **Set up a branch.** Propose a short kebab-case slug, such as `deny-access`, and use it unless the user objects. It names the design and the branch. Check `ls docs/designs/` for an existing design first. If the session isn't already in a worktree, use `EnterWorktree` named after the slug, so the design never sits as uncommitted changes in the user's checkout.
 
 2. **The why, with the user.** Look up the facts first: the issue, the code, a reproduction. Propose the why in one or two lines: who is affected, and what goes wrong for them today. Let the user correct it. If it still reads like a solution ("we need an option"), ask "why does that matter?" and redraft until it reaches the reason. Then ask, one question at a time, what success looks like and what's out of scope.
 
