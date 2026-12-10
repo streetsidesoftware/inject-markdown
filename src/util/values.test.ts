@@ -223,6 +223,71 @@ describe('readValuesFileLayer', () => {
         expect(resolveInLayers(layers, 'ns.onlyInA')).toEqual({ value: 'A' });
     });
 
+    test.each`
+        path
+        ${'data.yaml'}
+        ${'data.yml'}
+        ${'DATA.YAML'}
+    `('reads $path as YAML', async ({ path }) => {
+        const fs = fsWith({ [`/root/${path}`]: 'version: 1.2.3\nnode:\n  min: 22.x\n' });
+        const onError = vi.fn();
+        const layers = await buildValuesFileLayers(
+            fs,
+            [{ prefix: 'data', path }],
+            async (p: string) => `/root/${p}`,
+            onError,
+        );
+        expect(layers).toEqual([{ data: { version: '1.2.3', node: { min: '22.x' } } }]);
+        expect(onError).not.toHaveBeenCalled();
+    });
+
+    test('takes the extension from a URL path, not its query', async () => {
+        const url = 'https://example.com/data.yaml?raw=1';
+        const fs = fsWith({ [url]: 'version: 1.2.3' });
+        const layers = await buildValuesFileLayers(fs, [{ prefix: '', path: url }], async (p) => new URL(p), vi.fn());
+        expect(layers).toEqual([{ version: '1.2.3' }]);
+    });
+
+    test('takes the extension from the path as written, not the resolved path', async () => {
+        // A symbolic link named `data.yaml` can resolve to a target with no extension.
+        const fs = fsWith({ '/root/shared': 'version: 1.2.3' });
+        const onError = vi.fn();
+        const layers = await buildValuesFileLayers(
+            fs,
+            [{ prefix: 'data', path: 'data.yaml' }],
+            async () => '/root/shared',
+            onError,
+        );
+        expect(layers).toEqual([{ data: { version: '1.2.3' } }]);
+        expect(onError).not.toHaveBeenCalled();
+    });
+
+    test('reads any other extension as JSON', async () => {
+        const fs = fsWith({ '/root/data.txt': 'version: 1.2.3' });
+        const onError = vi.fn();
+        const layers = await buildValuesFileLayers(
+            fs,
+            [{ prefix: 'data', path: 'data.txt' }],
+            async (p: string) => `/root/${p}`,
+            onError,
+        );
+        expect(layers).toEqual([]);
+        expect(onError).toHaveBeenCalledWith(expect.stringContaining('Failed to read values file "data.txt"'));
+    });
+
+    test('invalid YAML is reported and the entry skipped', async () => {
+        const fs = fsWith({ '/root/data.yaml': 'a: 1\na: 2\n' });
+        const onError = vi.fn();
+        const layers = await buildValuesFileLayers(
+            fs,
+            [{ prefix: 'data', path: 'data.yaml' }],
+            async (p: string) => `/root/${p}`,
+            onError,
+        );
+        expect(layers).toEqual([]);
+        expect(onError).toHaveBeenCalledWith(expect.stringContaining('Failed to read values file "data.yaml"'));
+    });
+
     test('a read failure is reported and the entry skipped', async () => {
         const fs = fsWith({});
         const onError = vi.fn();

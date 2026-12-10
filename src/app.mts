@@ -126,7 +126,7 @@ export async function app(program = defaultCommand): Promise<Command> {
         )
         .option(
             '--values-file <[prefix:]path>',
-            'Add a run-wide JSON file of {@ name @} placeholder values, resolved relative to --cwd. Repeatable; ordered with --value.',
+            'Read placeholder values from a file. Repeatable.',
             record('values-file'),
         )
         .option(

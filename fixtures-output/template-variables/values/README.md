@@ -30,6 +30,16 @@ Install: npm install pkg@1.2.3
 
 <!--- @@inject-end: snippet-pkg-prefixed.txt#values-file=pkg:data.json --->
 
+## Values file in YAML
+
+<!--- @@inject-code: snippet-prefixed.txt#values-file=data.yaml --->
+
+```
+Install: npm install pkg@4.5.6
+```
+
+<!--- @@inject-end: snippet-prefixed.txt#values-file=data.yaml --->
+
 ## Values file, root merge
 
 <!--- @@inject-code: snippet-bare.txt#values-file=:data.json --->
