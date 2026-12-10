@@ -29,6 +29,7 @@ words:
   - strikethrough
   - tinyglobby
   - unist
+  - unstub
   - vfile
   - worktree
   - worktrees

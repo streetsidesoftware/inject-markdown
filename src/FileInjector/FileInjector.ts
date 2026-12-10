@@ -661,13 +661,7 @@ async function processFileInjections(
             return { root, info };
         } catch (e) {
             const err = toError(e);
-            // A missing Markdown file stays a warning.
-            // A boundary rejection is fatal, so `stopOnErrors` applies and CI sees the failure.
-            if (err instanceof OutsideInjectionRootError) {
-                file.error(err.message, directive.node.position);
-            } else {
-                file.message(err.message);
-            }
+            file.error(err.message, directive.node.position);
             return { root: errorToComment(err), info };
         }
     }

@@ -338,7 +338,6 @@ describe('injection root boundary', () => {
         const fsa = createFSA();
         const fi = new FileInjector(fsa, { cwd: boundaryRoot, silent: true });
         const r = await fi.processFile('escape-markdown.md');
-        // Fatal, unlike a merely missing markdown file, so `stopOnErrors` applies.
         expect(r.hasErrors).toBe(true);
         expect(r.file.messages.map(String).join('\n')).toContain(
             'Access denied: "../outside/secret.md" is outside the injection root',
@@ -369,17 +368,17 @@ describe('injection root boundary', () => {
         const fi = new FileInjector(fsa, { cwd: boundaryRoot, silent: true });
         const r = await fi.processFile('symlink-escape-missing.md');
         const messages = r.file.messages.map(String).join('\n');
-        expect(r.hasErrors).toBe(false);
+        expect(r.hasErrors).toBe(true);
         expect(messages).toContain('Failed to read "link-to-outside/does-not-exist.md"');
         expect(messages).not.toContain('Access denied');
     });
 
-    test('a missing in-root markdown reference stays a warning', async () => {
+    test('a missing in-root markdown reference is an error', async () => {
         const fsa = createFSA();
         const fi = new FileInjector(fsa, { cwd: boundaryRoot, silent: true });
         const r = await fi.processFile('missing-inside.md');
-        expect(r.hasErrors).toBe(false);
-        expect(r.hasMessages).toBe(true);
+        expect(r.hasErrors).toBe(true);
+        expect(r.written).toBe(false);
         expect(r.file.messages.map(String).join('\n')).toContain('Failed to read "does-not-exist.md"');
     });
 
