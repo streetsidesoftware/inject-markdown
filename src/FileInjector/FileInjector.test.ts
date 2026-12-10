@@ -443,6 +443,8 @@ describe('template variables', () => {
         // The newest declaration wins, whatever its option.
         // Here, `value=` comes after `values-file=`.
         expect(count(written, 'npm install pkg@9.9.9')).toBe(1);
+        // A `.yaml` values file is read as YAML.
+        expect(count(written, 'npm install pkg@4.5.6')).toBe(1);
         // These both leave the placeholder untouched, literally:
         // - a directive that isn't opted in (no `values=`, `values-file=` or `vars`)
         // - a values-file lookup that finds a non-scalar

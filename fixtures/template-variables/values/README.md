@@ -12,6 +12,10 @@
 
 <!--- @@inject-code: snippet-pkg-prefixed.txt#values-file=pkg:data.json --->
 
+## Values file in YAML
+
+<!--- @@inject-code: snippet-prefixed.txt#values-file=data.yaml --->
+
 ## Values file, root merge
 
 <!--- @@inject-code: snippet-bare.txt#values-file=:data.json --->

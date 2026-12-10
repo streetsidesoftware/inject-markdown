@@ -1,4 +1,7 @@
+import path from 'node:path';
+
 import { isValidPlaceholderName } from '@streetsidesoftware/placeholders';
+import { parse as parseYaml } from 'yaml';
 
 import type { BufferEncoding, FileSystemAdapter, PathLike } from '../FileSystemAdapter/FileSystemAdapter.js';
 
@@ -10,7 +13,11 @@ export interface JsonObject {
 
 /** A values file, and where its values go. */
 export interface ValuesFileEntry {
-    /** The JSON file to read. */
+    /**
+     * The file to read. Its extension picks the format:
+     * - `.yaml` or `.yml`, in any letter case: YAML.
+     * - Anything else: JSON.
+     */
     path: string;
     /**
      * Where the file's values go:
@@ -40,7 +47,7 @@ export interface ValuePairDeclaration {
 }
 
 /**
- * Reads placeholder values from a JSON file.
+ * Reads placeholder values from a JSON or YAML file.
  * @example
  * {
  *     kind: 'values-file',
@@ -72,7 +79,7 @@ export interface ValueAliasDeclaration {
 /**
  * A placeholder value declaration, one of:
  * - {@link ValuePairDeclaration}: a fixed value.
- * - {@link ValuesFileDeclaration}: values from a JSON file.
+ * - {@link ValuesFileDeclaration}: values from a JSON or YAML file.
  * - {@link ValueAliasDeclaration}: one name standing for another.
  *
  * When declarations disagree, the later one in the list wins.
@@ -240,7 +247,7 @@ export function deriveAutoPrefixFromPath(p: string): string {
 /**
  * Walk a dotted placeholder name into a value tree.
  * `undefined` means the name is not defined.
- * Only own properties count. A values-file tree comes from `JSON.parse`, so it inherits from
+ * Only own properties count. A values-file tree comes from a parser, so it inherits from
  * `Object.prototype`, and the placeholder `toString` must not resolve to an inherited member.
  */
 export function getPath(tree: JsonObject | undefined, name: string): JsonValue | undefined {
@@ -347,7 +354,7 @@ export async function readValuesFileLayer(
     try {
         const resolved = await resolvePath(entry.path);
         const text = await fs.readFile(resolved, encoding);
-        data = JSON.parse(text);
+        data = parseValuesText(text, resolved);
     } catch (e) {
         const err = e instanceof Error ? e.message : String(e);
         onError(`Failed to read values file "${entry.path}": ${err}`);
@@ -366,4 +373,12 @@ export async function readValuesFileLayer(
     // `setPath` so a dotted explicit prefix nests.
     setPath(layer, entry.prefix, data);
     return layer;
+}
+
+const yamlExtensions = new Set(['.yaml', '.yml']);
+
+/** A values file's extension picks its parser. */
+function parseValuesText(text: string, file: PathLike): JsonValue {
+    const pathname = file instanceof URL ? file.pathname : file;
+    return yamlExtensions.has(path.extname(pathname).toLowerCase()) ? parseYaml(text) : JSON.parse(text);
 }

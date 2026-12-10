@@ -55,10 +55,10 @@ By default, a file's values are placed under a prefix derived from its file name
 
 List several files separated by commas: `values-file=package.json,:release.json`.
 
-- Values files are JSON only.
+- A `.yaml` or `.yml` file, in any letter case, is read as YAML. Any other file is read as JSON.
 - A path is relative to the document that holds the directive.
 - The file must be inside the [injection root](injection-root.md), or in a directory allowed with `--allow-outside-root`.
-- A number becomes text the way JavaScript prints it, so `1.0` becomes `1`. Write a version as a JSON string: `"1.0"`.
+- A number becomes text the way JavaScript prints it, so `1.0` becomes `1`. Write a version as a quoted string: `"1.0"`.
 
 ### Prefixes
 
@@ -94,13 +94,13 @@ Every other option keeps the last value given. The exception is a bare heading s
 
 Run-wide values are available to every directive that opts in:
 
-| Flag                            | Effect                                                                                                                           |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `--value <name=val>`            | Set one value. Repeatable.                                                                                                       |
-| `--values-file <[prefix:]path>` | Add a JSON file of values, with the same syntax as `values-file=`. Repeatable. Relative to `--cwd`, and not limited to the root. |
-| `--allow-env <NAME>`            | Expose the environment variable `NAME` as `{@ env.NAME @}`. Repeatable.                                                          |
-| `--value-alias <new=target>`    | Same as `value-alias=`, for every directive, but split at `=` instead of `:`. Repeatable.                                        |
-| `--strict-vars`                 | Make an unresolved placeholder an error instead of a warning.                                                                    |
+| Flag                            | Effect                                                                                                                                   |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `--value <name=val>`            | Set one value. Repeatable.                                                                                                               |
+| `--values-file <[prefix:]path>` | Add a JSON or YAML file of values, with the same syntax as `values-file=`. Repeatable. Relative to `--cwd`, and not limited to the root. |
+| `--allow-env <NAME>`            | Expose the environment variable `NAME` as `{@ env.NAME @}`. Repeatable.                                                                  |
+| `--value-alias <new=target>`    | Same as `value-alias=`, for every directive, but split at `=` instead of `:`. Repeatable.                                                |
+| `--strict-vars`                 | Make an unresolved placeholder an error instead of a warning.                                                                            |
 
 The bare `vars` flag opts a directive in without values of its own. The directive then uses the command-line values and the allowed environment variables.
 
@@ -122,7 +122,7 @@ The bare `vars` flag opts a directive in without values of its own. The directiv
 
 What happens depends on where the mistake is:
 
-- **In a directive**, a `values-file=` entry that can't be read, isn't valid JSON, or has no valid prefix is a directive error. The directive's other entries still load.
+- **In a directive**, a `values-file=` entry that can't be read, can't be parsed, or has no valid prefix is a directive error. The directive's other entries still load.
 - **On the command line**, a bad `--values-file`, `--value` or `--value-alias` stops the run before any file is written.
 
 ## Unresolved placeholders

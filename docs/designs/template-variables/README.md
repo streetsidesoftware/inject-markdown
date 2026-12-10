@@ -65,7 +65,7 @@ If a repeated key kept only its last occurrence, a directive would silently lose
 
 ### Values files
 
-- `values-file=[prefix:]path[,[prefix:]path...]` loads JSON files. JSON is the only format, since the project has no YAML parser.
+- `values-file=[prefix:]path[,[prefix:]path...]` loads values files. A `.yaml` or `.yml` file is read as YAML, and any other file as JSON.
 - Paths are relative to the document that holds the directive.
 - Each path passes the same [injection root](../../guide/injection-root.md) check as a directive's file reference, `--allow-outside-root` included. The read uses the path the check approved, so a symbolic link swapped in after the check can't redirect it.
 - An entry that can't be read, isn't valid JSON, or has no usable prefix is a directive error. The other entries still load, and names from the bad entry are reported unresolved.
@@ -181,7 +181,6 @@ Substituting raw table text would let a value containing the delimiter add colum
 - The message for an unresolved `env.` name doesn't hint at `--allow-env` ([#886](https://github.com/streetsidesoftware/inject-markdown/issues/886)).
 - Should a malformed `values=` pair be an error, as `value=` is? It would change an existing option.
 - Should a root values file whose top level isn't an object warn? Today it contributes nothing, silently.
-- YAML values files, once there's a need.
 - An option that prints the resolved values. With layers, it would print them in order.
 
 ## Alternatives
