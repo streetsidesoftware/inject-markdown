@@ -1,5 +1,23 @@
 # Changelog
 
+## [6.4.0](https://github.com/streetsidesoftware/inject-markdown/compare/v6.3.0...v6.4.0) (2026-12-10)
+
+
+### Features
+
+* read values files written in YAML ([#953](https://github.com/streetsidesoftware/inject-markdown/issues/953)) ([95f84b2](https://github.com/streetsidesoftware/inject-markdown/commit/95f84b2cbe33dc49236c8e26e63f7e494e3e0665))
+* update markdown-toolkit to 2.0.0 ([#931](https://github.com/streetsidesoftware/inject-markdown/issues/931)) ([4937a94](https://github.com/streetsidesoftware/inject-markdown/commit/4937a94d5c7af3b59ea29f251f5603e54ad24d6a))
+
+
+### Bug Fixes
+
+* add substitutePlaceholders(), blockText() and blockPlaceholder() to the Markdown builders ([#924](https://github.com/streetsidesoftware/inject-markdown/issues/924)) ([c68fe20](https://github.com/streetsidesoftware/inject-markdown/commit/c68fe20fb25f688f9112b3184a87274badf0e280))
+* add the missing parse() to the Markdown builders ([#921](https://github.com/streetsidesoftware/inject-markdown/issues/921)) ([d1faa74](https://github.com/streetsidesoftware/inject-markdown/commit/d1faa7416411bf1f86ea2ad07585860cec056787))
+* fail a remote injection on an HTTP error response ([#948](https://github.com/streetsidesoftware/inject-markdown/issues/948)) ([467173f](https://github.com/streetsidesoftware/inject-markdown/commit/467173f50f3cf6332f71a5ddce79720e3dbe2aba))
+* fail the run when a Markdown file can't be read ([#949](https://github.com/streetsidesoftware/inject-markdown/issues/949)) ([bfdd9b6](https://github.com/streetsidesoftware/inject-markdown/commit/bfdd9b68362645e7b3b6b70d0d4309cc7a5079f1))
+* keep a placeholder on its own line, and add horizontalRule(), in the Markdown builders ([#925](https://github.com/streetsidesoftware/inject-markdown/issues/925)) ([1072b93](https://github.com/streetsidesoftware/inject-markdown/commit/1072b93478d4c23ba4d83c6ea65e0b7d258442d7))
+* shorten and reorder the CLI help ([#957](https://github.com/streetsidesoftware/inject-markdown/issues/957)) ([ba40ae0](https://github.com/streetsidesoftware/inject-markdown/commit/ba40ae073cf19dcddd7f28322c68b11e2d860ec6))
+
 ## [6.3.0](https://github.com/streetsidesoftware/inject-markdown/compare/v6.2.1...v6.3.0) (2026-10-25)
 
 
