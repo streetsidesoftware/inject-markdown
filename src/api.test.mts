@@ -83,10 +83,26 @@ describe('api', () => {
         });
 
         test('returns warnings', async () => {
-            await writeFile(path.join(dir, 'README.md'), '<!--- @@inject: missing.md --->\n');
+            await writeFile(path.join(dir, 'snippet.txt'), 'Value: {@ missing @}\n');
+            await writeFile(path.join(dir, 'README.md'), '<!--- @@inject-code: snippet.txt#vars --->\n');
             const result = await injectFile('README.md', { cwd: dir });
             expect(result.errors).toEqual([]);
-            expect(result.warnings).toEqual([expect.objectContaining({ message: 'Failed to read "missing.md"' })]);
+            expect(result.warnings).toEqual([
+                expect.objectContaining({ message: expect.stringContaining('Unresolved placeholder "{@ missing @}"') }),
+            ]);
+        });
+
+        test('returns a missing Markdown file as an error and does not write the file', async () => {
+            const md = '<!--- @@inject: missing.md --->\n';
+            await writeFile(path.join(dir, 'README.md'), md);
+            const result = await injectFile('README.md', { cwd: dir });
+            expect(result).toEqual(
+                expect.objectContaining({
+                    written: false,
+                    errors: [expect.objectContaining({ line: 1, message: 'Failed to read "missing.md"' })],
+                }),
+            );
+            expect(await read('README.md')).toBe(md);
         });
 
         test('throws the read error for a missing file', async () => {
