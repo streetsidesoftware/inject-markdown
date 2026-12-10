@@ -15,8 +15,8 @@ Options:
   --value <name=val>             Set a placeholder value. Repeatable.
   --values-file <[prefix:]path>  Read placeholder values from a file.
                                  Repeatable.
-  --allow-env <name>             Allow placeholders to read the
-                                 environment variable <name>.
+  --allow-env <NAME>             Allow placeholders to read the
+                                 environment variable <NAME>.
                                  Repeatable.
   --value-alias <new=target>     Make one placeholder name stand for
                                  another. Repeatable.
