@@ -36,7 +36,7 @@ jobs:
           ref: ${{ env.REF_BRANCH }}
 
       - name: Setup
-        uses: streetsidesoftware/actions/public/setup-node-pnpm@468b3b0b7cb1ec131cd4a0b5cee18b3b55c312df # v1.7.1
+        uses: streetsidesoftware/actions/public/setup-node-pnpm@v1
 
       - name: Install
         run: pnpm install
@@ -47,14 +47,14 @@ jobs:
 
       - name: PR Body
         id: body
-        uses: streetsidesoftware/actions/public/pr-body@468b3b0b7cb1ec131cd4a0b5cee18b3b55c312df # v1.7.1
+        uses: streetsidesoftware/actions/public/pr-body@v1
         with:
           title: Update Dependencies
           path: |
             package.json
 
       - name: PR
-        uses: streetsidesoftware/actions/.github/actions/pr@468b3b0b7cb1ec131cd4a0b5cee18b3b55c312df # v1.7.1
+        uses: streetsidesoftware/actions/.github/actions/pr@v1
         with:
           commit-message: '${{ env.PR_TYPE }}: Workflow Bot -- Update ALL Dependencies'
           branch: ${{ env.NEW_BRANCH }}
