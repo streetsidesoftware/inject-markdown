@@ -12,22 +12,16 @@ Options:
   --allow-outside-root <dir>     Allow local @@inject references to
                                  resolve into <dir>, outside the
                                  injection root (cwd). Repeatable.
-  --value <name=val>             Set a run-wide {@ name @} placeholder
-                                 value. Repeatable; the last --value,
-                                 --values-file or --value-alias defining
-                                 a name overrides earlier ones. A
-                                 directive's own values override all of
-                                 them.
+  --value <name=val>             Set a placeholder value. Repeatable.
   --values-file <[prefix:]path>  Read placeholder values from a file.
                                  Repeatable.
-  --allow-env <name>             Allow a directive to reference the OS
-                                 environment variable <name> via {@
-                                 env.name @}. Repeatable.
-  --value-alias <new=target>     Resolve the {@ new @} placeholder as if
-                                 it were {@ target @}. Repeatable;
-                                 ordered with --value and --values-file.
-  --strict-vars                  Treat an unresolved {@ name @}
-                                 placeholder as a directive error.
+  --allow-env <name>             Allow placeholders to read the
+                                 environment variable <name>.
+                                 Repeatable.
+  --value-alias <new=target>     Make one placeholder name stand for
+                                 another. Repeatable.
+  --strict-vars                  Treat an unresolved placeholder as an
+                                 error.
   --no-rebase-links              Keep relative links in injected
                                  Markdown as written instead of rebasing
                                  them.
