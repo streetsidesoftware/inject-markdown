@@ -248,6 +248,20 @@ describe('readValuesFileLayer', () => {
         expect(layers).toEqual([{ version: '1.2.3' }]);
     });
 
+    test('takes the extension from the path as written, not the resolved path', async () => {
+        // A symbolic link named `data.yaml` can resolve to a target with no extension.
+        const fs = fsWith({ '/root/shared': 'version: 1.2.3' });
+        const onError = vi.fn();
+        const layers = await buildValuesFileLayers(
+            fs,
+            [{ prefix: 'data', path: 'data.yaml' }],
+            async () => '/root/shared',
+            onError,
+        );
+        expect(layers).toEqual([{ data: { version: '1.2.3' } }]);
+        expect(onError).not.toHaveBeenCalled();
+    });
+
     test('reads any other extension as JSON', async () => {
         const fs = fsWith({ '/root/data.txt': 'version: 1.2.3' });
         const onError = vi.fn();

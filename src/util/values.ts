@@ -354,7 +354,7 @@ export async function readValuesFileLayer(
     try {
         const resolved = await resolvePath(entry.path);
         const text = await fs.readFile(resolved, encoding);
-        data = parseValuesText(text, resolved);
+        data = parseValuesText(text, entry.path);
     } catch (e) {
         const err = e instanceof Error ? e.message : String(e);
         onError(`Failed to read values file "${entry.path}": ${err}`);
@@ -377,8 +377,14 @@ export async function readValuesFileLayer(
 
 const yamlExtensions = new Set(['.yaml', '.yml']);
 
-/** A values file's extension picks its parser. */
-function parseValuesText(text: string, file: PathLike): JsonValue {
-    const pathname = file instanceof URL ? file.pathname : file;
-    return yamlExtensions.has(path.extname(pathname).toLowerCase()) ? parseYaml(text) : JSON.parse(text);
+/**
+ * The extension of the path as written picks the parser, not the resolved path's.
+ * A resolved path may be a symbolic link's target, which can have another extension.
+ * YAML problems that don't stop the parse stay quiet, rather than printing as process warnings.
+ */
+function parseValuesText(text: string, writtenPath: string): JsonValue {
+    const { pathname } = new URL(writtenPath, 'file:///');
+    return yamlExtensions.has(path.extname(pathname).toLowerCase())
+        ? parseYaml(text, { logLevel: 'error' })
+        : JSON.parse(text);
 }

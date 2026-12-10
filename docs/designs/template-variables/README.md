@@ -68,7 +68,7 @@ If a repeated key kept only its last occurrence, a directive would silently lose
 - `values-file=[prefix:]path[,[prefix:]path...]` loads values files. A `.yaml` or `.yml` file is read as YAML, and any other file as JSON.
 - Paths are relative to the document that holds the directive.
 - Each path passes the same [injection root](../../guide/injection-root.md) check as a directive's file reference, `--allow-outside-root` included. The read uses the path the check approved, so a symbolic link swapped in after the check can't redirect it.
-- An entry that can't be read, isn't valid JSON, or has no usable prefix is a directive error. The other entries still load, and names from the bad entry are reported unresolved.
+- An entry that can't be read, can't be parsed, or has no usable prefix is a directive error. The other entries still load, and names from the bad entry are reported unresolved.
 
 ### Prefixes
 
@@ -94,7 +94,7 @@ Namespacing is the default because root merging is the unsafe form: a second fil
 ### Run-wide values
 
 - `--value <name>=<val>` sets one value. It splits at the first `=`. The name is trimmed and must not be empty.
-- `--values-file <[prefix:]path>` loads a JSON file with the same grammar as `values-file=`. Paths are relative to `--cwd`. It isn't bounded by the injection root, because the person running the tool typed it.
+- `--values-file <[prefix:]path>` loads a values file with the same grammar as `values-file=`. Paths are relative to `--cwd`. It isn't bounded by the injection root, because the person running the tool typed it.
 - `--value-alias <new>=<target>` declares an alias (see [Aliases](#aliases)).
 - All three are repeatable and keep their command-line order.
 - Run-wide values are read once, are the same for every document, and reach only directives that opt in.
