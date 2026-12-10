@@ -111,32 +111,10 @@ export async function app(program = defaultCommand): Promise<Command> {
         .name('inject-markdown')
         .description('Inject file content into markdown files.')
         .argument('<files...>', 'Files to scan for injected content.')
-        .option('--no-must-find-files', 'No error if files are not found.')
-        .option('--output-dir <dir>', 'Output Directory')
-        .option('--cwd <dir>', 'Current Directory')
-        .option(
-            '--allow-outside-root <dir>',
-            'Allow local @@inject references to resolve into <dir>, outside the injection root (cwd). Repeatable.',
-            (dir: string, dirs: string[] = []) => [...dirs, dir],
-        )
-        .option('--value <name=val>', 'Set a placeholder value. Repeatable.', record('value'))
-        .option(
-            '--values-file <[prefix:]path>',
-            'Read placeholder values from a file. Repeatable.',
-            record('values-file'),
-        )
-        .option(
-            '--allow-env <NAME>',
-            'Allow placeholders to read the environment variable <NAME>. Repeatable.',
-            (name: string, names: string[] = []) => [...names, name],
-        )
-        .option(
-            '--value-alias <new=target>',
-            'Make one placeholder name stand for another. Repeatable.',
-            record('value-alias'),
-        )
-        .option('--strict-vars', 'Treat an unresolved placeholder as an error.')
-        .option('--no-rebase-links', 'Keep relative links in injected Markdown as written instead of rebasing them.')
+        .option('--dry-run', 'Process the files, but do not write.')
+        .option('--clean', 'Remove the injected content.')
+        .addOption(new CommanderOption('--inject-only', 'Only update the injected content.').default(true).hideHelp())
+        .option('--no-inject-only', 'Update the whole file.')
         // Next major: default to false (#916).
         .addOption(
             new CommanderOption(
@@ -145,21 +123,43 @@ export async function app(program = defaultCommand): Promise<Command> {
             ).hideHelp(),
         )
         .option('--no-directives', 'Remove the @@inject directives from files written to --output-dir.')
-        .option('--clean', 'Remove the injected content.')
-        .addOption(new CommanderOption('--inject-only', 'Only update the injected content.').default(true).hideHelp())
-        .option('--no-inject-only', 'Update the whole file.')
-        .option('--verbose', 'Verbose output.')
+        .option('--no-rebase-links', 'Keep relative links in injected Markdown as written instead of rebasing them.')
+        .option('--cwd <dir>', 'Current Directory')
+        .option('--output-dir <dir>', 'Output Directory')
+        .option(
+            '--allow-outside-root <dir>',
+            'Allow local @@inject references to resolve into <dir>, outside the injection root (cwd). Repeatable.',
+            (dir: string, dirs: string[] = []) => [...dirs, dir],
+        )
+        .option('--no-must-find-files', 'No error if files are not found.')
+        .option(
+            '--values-file <[prefix:]path>',
+            'Read placeholder values from a file. Repeatable.',
+            record('values-file'),
+        )
+        .option('--value <name=val>', 'Set a placeholder value. Repeatable.', record('value'))
+        .option(
+            '--allow-env <NAME>',
+            'Allow placeholders to read the environment variable <NAME>. Repeatable.',
+            (name: string, names: string[] = []) => [...names, name],
+        )
+        .option('--strict-vars', 'Treat an unresolved placeholder as an error.')
+        .option(
+            '--value-alias <new=target>',
+            'Make one placeholder name stand for another. Repeatable.',
+            record('value-alias'),
+        )
         .option('--silent', 'Only output errors.')
+        .option('--verbose', 'Verbose output.')
+        .addOption(new CommanderOption('--summary', 'Show summary even when silent.').hideHelp())
+        .option('--no-summary', 'Do not show the summary')
+        .option('--color', 'Force color.')
+        .option('--no-color', 'Do not use color.')
         .addOption(new CommanderOption('--stop-on-errors', 'Stop if an error occurs.').hideHelp())
         .option('--no-stop-on-errors', 'Do not stop if an error occurs.')
         .addOption(new CommanderOption('--stop-on-error', 'Stop if an error occurs.').hideHelp())
         .addOption(new CommanderOption('--no-stop-on-error', 'Do not stop if an error occurs.').hideHelp())
         .option('--write-on-error', 'write the file even if an injection error occurs.')
-        .option('--color', 'Force color.')
-        .option('--no-color', 'Do not use color.')
-        .addOption(new CommanderOption('--summary', 'Show summary even when silent.').hideHelp())
-        .option('--no-summary', 'Do not show the summary')
-        .option('--dry-run', 'Process the files, but do not write.')
         .version(await version())
         .action(async (files: string[], optionsCli: CliOptions, _command: Command) => {
             program.showHelpAfterError(false);
