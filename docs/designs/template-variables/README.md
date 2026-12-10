@@ -65,7 +65,7 @@ If a repeated key kept only its last occurrence, a directive would silently lose
 
 ### Values files
 
-- `values-file=[prefix:]path[,[prefix:]path...]` loads values files. A `.yaml` or `.yml` file is read as YAML, and any other file as JSON.
+- `values-file=[prefix:]path[,[prefix:]path...]` loads values files. The file's extension picks the format.
 - Paths are relative to the document that holds the directive.
 - Each path passes the same [injection root](../../guide/injection-root.md) check as a directive's file reference, `--allow-outside-root` included. The read uses the path the check approved, so a symbolic link swapped in after the check can't redirect it.
 - An entry that can't be read, can't be parsed, or has no usable prefix is a directive error. The other entries still load, and names from the bad entry are reported unresolved.
