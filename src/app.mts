@@ -126,8 +126,8 @@ export async function app(program = defaultCommand): Promise<Command> {
             record('values-file'),
         )
         .option(
-            '--allow-env <name>',
-            'Allow placeholders to read the environment variable <name>. Repeatable.',
+            '--allow-env <NAME>',
+            'Allow placeholders to read the environment variable <NAME>. Repeatable.',
             (name: string, names: string[] = []) => [...names, name],
         )
         .option(
