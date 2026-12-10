@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { pathToUrl } from '../util/url_helper.js';
 import * as fsa from './fsa.js';
@@ -24,5 +24,34 @@ describe('fsa', () => {
         const fa = fsa.nodeFsa();
         const url = pathToUrl(file);
         await expect(fa.readFile(url, 'utf8')).resolves.toMatchSnapshot();
+    });
+
+    describe('remote status', () => {
+        afterEach(() => {
+            vi.unstubAllGlobals();
+        });
+
+        test.each`
+            status | statusText
+            ${404} | ${'Not Found'}
+            ${500} | ${'Internal Server Error'}
+        `('rejects a $status response', async ({ status, statusText }) => {
+            const fetch = vi.fn(async () => new Response(`${status}: ${statusText}`, { status, statusText }));
+            vi.stubGlobal('fetch', fetch);
+            const fa = fsa.nodeFsa();
+            const url = new URL('https://github.com/streetsidesoftware/inject-markdown/blob/main/missing.md');
+            await expect(fa.readFile(url, 'utf8')).rejects.toThrow(
+                `Failed to fetch "https://raw.githubusercontent.com/streetsidesoftware/inject-markdown/main/missing.md": ${status} ${statusText}`,
+            );
+        });
+
+        test('returns the body of a 2xx response', async () => {
+            vi.stubGlobal(
+                'fetch',
+                vi.fn(async () => new Response('# Hello', { status: 200 })),
+            );
+            const fa = fsa.nodeFsa();
+            await expect(fa.readFile(new URL('https://example.com/hello.md'), 'utf8')).resolves.toBe('# Hello');
+        });
     });
 });
