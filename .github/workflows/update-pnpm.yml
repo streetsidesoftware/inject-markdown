@@ -11,5 +11,5 @@ permissions:
 jobs:
   update-pnpm:
     if: github.repository_owner == 'streetsidesoftware'
-    uses: streetsidesoftware/actions/.github/workflows/update-pnpm.yml@v1
+    uses: streetsidesoftware/actions/.github/workflows/update-pnpm.yml@468b3b0b7cb1ec131cd4a0b5cee18b3b55c312df # v1.7.1
     secrets: inherit
