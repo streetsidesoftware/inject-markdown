@@ -14,6 +14,5 @@ This table is generated from each design's folder name and title by `pnpm build:
 | [`remote-guardrails`](remote-guardrails/README.md)     | Remote guardrails            |
 | [`table-columns`](table-columns/README.md)             | Table columns                |
 | [`template-variables`](template-variables/README.md)   | FINISHED: Template variables |
-| [`yaml-values-files`](yaml-values-files/README.md)     | YAML values files            |
 
 <!--- @@inject-end: static/designs.json#markdown --->

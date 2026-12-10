@@ -22,9 +22,5 @@
     {
         "Design": "[`template-variables`](../template-variables/README.md)",
         "Title": "FINISHED: Template variables"
-    },
-    {
-        "Design": "[`yaml-values-files`](../yaml-values-files/README.md)",
-        "Title": "YAML values files"
     }
 ]
