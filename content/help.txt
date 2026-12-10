@@ -18,10 +18,8 @@ Options:
                                  a name overrides earlier ones. A
                                  directive's own values override all of
                                  them.
-  --values-file <[prefix:]path>  Add a run-wide JSON or YAML file of {@
-                                 name @} placeholder values, resolved
-                                 relative to --cwd. Repeatable; ordered
-                                 with --value.
+  --values-file <[prefix:]path>  Read placeholder values from a file.
+                                 Repeatable.
   --allow-env <name>             Allow a directive to reference the OS
                                  environment variable <name> via {@
                                  env.name @}. Repeatable.
