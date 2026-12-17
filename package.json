@@ -58,7 +58,7 @@
     "@tsconfig/node22": "^22.0.8",
     "@types/mdast": "^4.0.4",
     "@types/node": "^22.20.8",
-    "@vitest/coverage-istanbul": "^4.1.12",
+    "@vitest/coverage-istanbul": "^5.1.2",
     "cspell": "^10.7.0",
     "eslint": "^10.17.0",
     "eslint-plugin-simple-import-sort": "^14.0.0",
