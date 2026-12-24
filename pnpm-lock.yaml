@@ -186,11 +186,11 @@ importers:
   .:
     dependencies:
       '@streetsidesoftware/markdown-toolkit':
-        specifier: ^2.2.2
-        version: 2.2.2(supports-color@9.4.0)
+        specifier: ^2.2.3
+        version: 2.2.3(supports-color@9.4.0)
       '@streetsidesoftware/placeholders':
-        specifier: ^1.1.2
-        version: 1.1.2
+        specifier: ^1.1.3
+        version: 1.1.3
       chalk:
         specifier: ^6.0.1
         version: 6.0.1
@@ -790,12 +790,12 @@ packages:
     resolution: {integrity: sha512-4MYCw4F+xdLJgBaPYQ8fxbCqwZpjUBPVJbXvLw9b9HNkcuTV3JmoajsYibKgvP92RKqjXUtqwF5tIfK9oRMuEg==}
     engines: {node: '>=22.18.0'}
 
-  '@streetsidesoftware/markdown-toolkit@2.2.2':
-    resolution: {integrity: sha512-HojSpESuM7XtCgTZyG0ppjuNtGpZ/b5ksgjktTcOC15fL/hug22DtC/CJIEbaDZQfJ3xdqKEbEuXBkBo7++lvA==}
+  '@streetsidesoftware/markdown-toolkit@2.2.3':
+    resolution: {integrity: sha512-N3bhwWTVgUKeHDJkfCgNZNFieXnXxeXM4SxTSAo7RPoZ56VtUFR2DXEH602S6RwlIaCjuIKjiKsBBweVWkT/6Q==}
     engines: {node: '>=22.18.0'}
 
-  '@streetsidesoftware/placeholders@1.1.2':
-    resolution: {integrity: sha512-rSQxZqtYtOhS4FFbgZlPpOSU9PjJZdg1a7KMTvUMrLWAULH1Q1KWxeb+cxI/UrOLKjXY/dLn8fQ1+CYyjaUxuA==}
+  '@streetsidesoftware/placeholders@1.1.3':
+    resolution: {integrity: sha512-81g4uSuiS8Hl2VDVo9Z6ZNgwyTCwKr+4GAo9IeAXrCKav5zK9SmhpeDar25MwWwlHdRqZ1M/YVII0z160t6Whw==}
     engines: {node: '>=22.18.0'}
 
   '@streetsidesoftware/unindent@1.0.1':
@@ -2397,9 +2397,9 @@ snapshots:
 
   '@streetsidesoftware/auto-resolve-map@1.0.1': {}
 
-  '@streetsidesoftware/markdown-toolkit@2.2.2(supports-color@9.4.0)':
+  '@streetsidesoftware/markdown-toolkit@2.2.3(supports-color@9.4.0)':
     dependencies:
-      '@streetsidesoftware/placeholders': 1.1.2
+      '@streetsidesoftware/placeholders': 1.1.3
       character-entities: 2.0.2
       remark-gfm: 4.0.1(supports-color@9.4.0)
       remark-parse: 11.0.0(supports-color@9.4.0)
@@ -2409,7 +2409,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@streetsidesoftware/placeholders@1.1.2': {}
+  '@streetsidesoftware/placeholders@1.1.3': {}
 
   '@streetsidesoftware/unindent@1.0.1': {}
 
