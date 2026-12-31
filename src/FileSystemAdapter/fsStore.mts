@@ -1,4 +1,4 @@
-import { pathToFileURL } from 'url';
+import { pathToFileURL } from 'node:url';
 
 import type { PathLike } from './FileSystemAdapter.js';
 
@@ -28,8 +28,10 @@ export function createStore<T>(): Store<T> {
 }
 
 export function normalizePath(pathLike: PathLike): URL {
-    pathLike = typeof pathLike !== 'string' ? pathLike.href : pathLike;
-    const url = pathToFileURL(pathLike);
+    // A hash in a plain filesystem path belongs to the filename.
+    if (typeof pathLike === 'string' && !/^(?:https?|file):\/\//i.test(pathLike)) return pathToFileURL(pathLike);
+
+    const url = new URL(pathLike);
     url.hash = '';
     return url;
 }

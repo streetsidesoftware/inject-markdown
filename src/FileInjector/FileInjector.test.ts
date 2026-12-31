@@ -24,12 +24,10 @@ const appFsa = nodeFsa();
  * Canned bodies for the remote references the fixtures contain, so the suite never makes a live
  * request.
  * A network hiccup would otherwise fail an unrelated assertion in an unrelated test.
- * Keyed by the reference exactly as written.
- * `normalizePath` percent-encodes a remote URL's `#` into the key rather than stripping it, so
- * the fragment is part of the identity.
+ * Seed the full file once. Each directive selects its own lines after reading it.
  */
 const remoteResponses: Record<string, string> = {
-    'https://github.com/streetsidesoftware/inject-markdown/blob/d7de2f5fe/src/app.mts#L15-L19': readFileSync(
+    'https://github.com/streetsidesoftware/inject-markdown/blob/d7de2f5fe/src/app.mts': readFileSync(
         path.join(__root__, 'fixtures/remote-responses/inject-markdown-d7de2f5fe-app.mts.txt'),
         'utf8',
     ),
